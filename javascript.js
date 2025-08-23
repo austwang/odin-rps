@@ -18,4 +18,20 @@ function getHumanChoice() {
     return prompt("Which hand do you choose? Enter either rock, paper, or scissors.");
 }
 
-console.log(getHumanChoice())
+function playRound(humanChoice, computerChoice) {
+    humanChoice = humanChoice.toLowerCase();
+    if (humanChoice === computerChoice) {
+        return `It's a tie! ${humanChoice} and ${computerChoice} cannot beat each other.`;
+    } else if (humanChoice === "rock" && computerChoice === "scissors" 
+        || humanChoice === "paper" && computerChoice === "rock" 
+        || humanChoice === "scissors" && computerChoice === "paper" ) {
+        humanScore++;
+        return `Human wins! ${humanChoice} beats ${computerChoice}.`;
+    } else {
+        computerScore++;
+        return `Computer wins! ${computerChoice} beats ${humanChoice}.`;
+    }
+}
+
+console.log(playRound(getHumanChoice(), getComputerChoice()));
+console.log(`Human: ${humanScore}, Computer: ${computerScore}`);
