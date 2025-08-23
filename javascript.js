@@ -33,5 +33,19 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
-console.log(playRound(getHumanChoice(), getComputerChoice()));
-console.log(`Human: ${humanScore}, Computer: ${computerScore}`);
+function playGame() {
+    for (let i = 0; i < 5; i++) {
+        console.log(playRound(getHumanChoice(), getComputerChoice()));
+        console.log(`Human: ${humanScore}, Computer: ${computerScore}`);
+    }
+
+    if (humanScore === computerScore) {
+        return "It's a tie! No one wins the game!";
+    } else if (humanScore > computerScore) {
+        return "Human wins the game!";
+    } else {
+        return "Computer wins the game!";
+    }
+}
+
+console.log(playGame());
