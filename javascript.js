@@ -11,4 +11,8 @@ function getComputerChoice() {
     }
 }
 
-console.log(getComputerChoice());
+function getHumanChoice() {
+    return prompt("Which hand do you choose? Enter either rock, paper, or scissors.");
+}
+
+console.log(getHumanChoice())
