@@ -34,22 +34,25 @@ function playRound(humanChoice, computerChoice) {
 }
 
 function playGame() {
-    console.log(playRound(getHumanChoice(), getComputerChoice()));
-    console.log(`Human: ${humanScore}, Computer: ${computerScore}`);
+    const score = document.querySelector("#score");
+    const results = document.querySelector("#results");
+    const selection = document.querySelector("#selection");
+    const gameResult = document.createElement("p");
 
-    if (humanScore === computerScore) {
-        return "It's a tie! No one wins the game!";
-    } else if (humanScore > computerScore) {
-        return "Human wins the game!";
-    } else {
-        return "Computer wins the game!";
-    }
+    selection.addEventListener("click", (event) => {
+        const roundResult = document.createElement("p");
+        roundResult.textContent = playRound(event.target.value, getComputerChoice());
+        results.appendChild(roundResult);
+        score.textContent = `Human: ${humanScore}, Computer: ${computerScore}`;
+
+        if (humanScore === 5) {
+            gameResult.textContent = "Human wins the game!";
+            results.appendChild(gameResult);
+        } else if (computerScore === 5) {
+            gameResult.textContent = "Computer wins the game!";
+            results.appendChild(gameResult);
+        }
+    });
 }
 
-const results = document.querySelector("#results");
-const selection = document.querySelector("#selection");
-selection.addEventListener("click", (event) => {
-    const roundResult = document.createElement("p");
-    roundResult.textContent = playRound(event.target.value, getComputerChoice());
-    results.appendChild(roundResult)
-})
+playGame();
