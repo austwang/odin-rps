@@ -45,5 +45,3 @@ function playGame() {
         return "Computer wins the game!";
     }
 }
-
-console.log(playGame());
