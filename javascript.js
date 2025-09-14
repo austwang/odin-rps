@@ -46,7 +46,10 @@ function playGame() {
     }
 }
 
+const results = document.querySelector("#results");
 const selection = document.querySelector("#selection");
 selection.addEventListener("click", (event) => {
-    playRound(event.target.value, getComputerChoice());
+    const roundResult = document.createElement("p");
+    roundResult.textContent = playRound(event.target.value, getComputerChoice());
+    results.appendChild(roundResult)
 })
