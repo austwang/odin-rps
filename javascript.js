@@ -45,3 +45,8 @@ function playGame() {
         return "Computer wins the game!";
     }
 }
+
+const selection = document.querySelector("#selection");
+selection.addEventListener("click", (event) => {
+    playRound(event.target.value, getComputerChoice());
+})
